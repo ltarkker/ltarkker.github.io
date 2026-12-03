@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gonçalo L. Fernandes - AI/ML Developer</title>
-<meta name="description" content="AI/ML Developer in Porto. Production document intelligence, computer vision and LLM orchestration on Azure.">
+<title>Gonçalo L. Fernandes - AI/ML Engineer</title>
+<meta name="description" content="AI/ML Engineer in Porto. Production document AI and computer vision on Azure for B2B clients in Portugal and Spain.">
 <meta name="theme-color" content="#0B0D12">
-<meta property="og:title" content="Gonçalo L. Fernandes - AI/ML Developer">
-<meta property="og:description" content="Production document intelligence, computer vision and LLM orchestration on Azure.">
+<meta property="og:title" content="Gonçalo L. Fernandes - AI/ML Engineer">
+<meta property="og:description" content="Production document AI and computer vision on Azure for B2B clients in Portugal and Spain.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ltarkker.github.io/">
 <meta property="og:image" content="https://ltarkker.github.io/og.png">
@@ -287,9 +287,14 @@ html[data-theme="light"] .ic-sun{display:none}
 .mq__t span::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--a1);opacity:.6}
 @keyframes mq{to{transform:translateX(-50%)}}
 
+/* ---- BANNER ---- */
+.banner{margin:clamp(44px,6vw,84px) 0 0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#0B1220;box-shadow:var(--shadow)}
+.banner img{width:100%;height:auto;aspect-ratio:1954/512;object-fit:cover}
+@media(max-width:700px){.banner img{aspect-ratio:2/1;object-position:58% 50%}}
+
 /* ---- NÚMEROS ---- */
 .nums{display:grid;gap:12px;grid-template-columns:1fr 1fr}
-@media(min-width:900px){.nums{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:900px){.nums{grid-template-columns:repeat(3,1fr)}}
 .num{
   border:1px solid var(--line);border-radius:var(--r);background:var(--card);box-shadow:var(--shadow);
   padding:clamp(18px,2.4vw,28px);transition:border-color .25s,transform .25s var(--ease),box-shadow .25s;
@@ -431,7 +436,11 @@ html[data-theme="light"] .ic-sun{display:none}
 .row__hd:hover{background:color-mix(in srgb,var(--a1) 5%,transparent)}
 .row.is-open .row__hd{background:color-mix(in srgb,var(--a1) 7%,transparent)}
 .row__n{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.1em;color:var(--mut2);align-self:start;padding-top:6px}
-.row__tag{display:block;font-family:var(--mono);font-weight:500;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);margin-bottom:8px}
+.row__tag{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-family:var(--mono);font-weight:500;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);margin-bottom:8px}
+.row__st{font-style:normal;font-weight:500;letter-spacing:.12em;padding:3px 9px;border:1px solid var(--line2);border-radius:999px;color:var(--mut2);white-space:nowrap}
+.row__st--live{background:var(--grad);color:var(--on-a);border-color:transparent;font-weight:600}
+.row.is-last{border-bottom:0}
+.seg button i{font-style:normal;font-family:var(--mono);font-size:10px;opacity:.65;margin-left:6px;font-variant-numeric:tabular-nums}
 .row__t{display:block;font-family:var(--disp);font-weight:650;font-size:clamp(19px,2.8vw,32px);line-height:1.08;letter-spacing:-.02em}
 .row__s{display:block;margin-top:8px;font-size:clamp(13px,1.4vw,15px);color:var(--mut);max-width:54ch}
 .row__x{
@@ -605,6 +614,12 @@ html[data-theme="light"] .ic-sun{display:none}
 
   <div class="mq" aria-hidden="true"><div class="mq__t" id="mq"></div></div>
 
+  <div class="shell">
+    <figure class="banner up">
+      <img id="bannerImg" src="banner.webp" width="1954" height="512" alt="" decoding="async">
+    </figure>
+  </div>
+
   <section class="sec shell" id="numbers" data-nav="s_numbers">
     <p class="eyebrow" data-i="eb_numbers"></p>
     <h2 data-i="h_numbers" data-split></h2>
@@ -644,6 +659,10 @@ html[data-theme="light"] .ic-sun{display:none}
     <p class="eyebrow" data-i="eb_work"></p>
     <h2 data-i="h_work" data-split></h2>
     <p class="lede" data-i="l_work"></p>
+    <div class="ctrl">
+      <span class="ctrl__l" data-i="c_work"></span>
+      <div class="seg" id="workSeg" role="group"></div>
+    </div>
     <div class="rows" id="rows"></div>
   </section>
 
@@ -730,7 +749,7 @@ html[data-theme="light"] .ic-sun{display:none}
 <noscript>
   <div style="padding:40px 20px;font-family:sans-serif;line-height:1.7">
     <h1>Gonçalo L. Fernandes</h1>
-    <p>AI/ML Developer at COSMOS-OMNI. Porto, Portugal.</p>
+    <p>AI/ML Engineer at COSMOS-OMNI. Porto, Portugal.</p>
     <p><a href="mailto:goncalopesfernandes@gmail.com">goncalopesfernandes@gmail.com</a></p>
   </div>
 </noscript>
@@ -746,7 +765,7 @@ const ME = {
   email:"goncalopesfernandes@gmail.com",
   linkedin:"https://www.linkedin.com/in/gonzalo-aiml-dev",
   github:"https://github.com/ltarkker",
-  cv:"GoncaloFer_CV.pdf"
+  cv:"GoncaloLopesFernandes_CV.pdf"
 };
 
 /* ==========================================================================
@@ -759,9 +778,9 @@ const DOCS = {
     name:{ en:"Utility invoice / PT", pt:"Factura de utilities / PT" },
     title:{ en:"INVOICE", pt:"FACTURA" },
     ref:"FT 2026/00841",
-    route:{ en:"tax id 999999990 matched in registry / market PT / case util_",
-            pt:"NIF 999999990 encontrado no registo / mercado PT / caso util_" },
-    model:"InvoicesServices v6",
+    route:{ en:"supplier recognised / market PT / supplier-specific model",
+            pt:"fornecedor reconhecido / mercado PT / modelo específico do fornecedor" },
+    model:{ en:"Custom invoice model", pt:"Modelo custom de facturas" },
     rows:[
       { k:{ en:"Issuer", pt:"Emitente" },        v:"ACME Energia, S.A.", key:"supplier_name", conf:.99, gen:.86 },
       { k:{ en:"Tax ID", pt:"NIF" },             v:"PT 999 999 990",     key:"vendor_tax_id", conf:.99, gen:.62 },
@@ -778,9 +797,9 @@ const DOCS = {
     name:{ en:"Telecom invoice / ES", pt:"Factura de telecom / ES" },
     title:{ en:"FACTURA", pt:"FACTURA" },
     ref:"A-2026-11207",
-    route:{ en:"tax id B00000000 matched in registry / market ES / case tel_",
-            pt:"CIF B00000000 encontrado no registo / mercado ES / caso tel_" },
-    model:"Content Understanding + GPT-4.1",
+    route:{ en:"supplier recognised / market ES / document understanding with an LLM",
+            pt:"fornecedor reconhecido / mercado ES / compreensão documental com LLM" },
+    model:{ en:"Document understanding + LLM", pt:"Compreensão documental + LLM" },
     rows:[
       { k:{ en:"Issuer", pt:"Emisor" },          v:"Telco Iberia, S.L.",  key:"supplier_name", conf:.98, gen:.81 },
       { k:{ en:"Tax ID", pt:"CIF" },             v:"ES B00000000",        key:"vendor_tax_id", conf:.99, gen:.49 },
@@ -796,9 +815,9 @@ const DOCS = {
     name:{ en:"Delivery note / PT", pt:"Guia de remessa / PT" },
     title:{ en:"DELIVERY NOTE", pt:"GUIA DE REMESSA" },
     ref:"GR 2026/03318",
-    route:{ en:"no totals block / document class DeliveryNote / case dn_",
-            pt:"sem bloco de totais / classe DeliveryNote / caso dn_" },
-    model:"DeliveryNotes v4",
+    route:{ en:"no totals block / document class: delivery note",
+            pt:"sem bloco de totais / classe do documento: guia de remessa" },
+    model:{ en:"Custom delivery-note model", pt:"Modelo custom de guias de remessa" },
     rows:[
       { k:{ en:"Issuer", pt:"Emitente" },        v:"Northbound Logistics", key:"supplier_name", conf:.98, gen:.83 },
       { k:{ en:"Tax ID", pt:"NIF" },             v:"PT 999 999 990",       key:"vendor_tax_id", conf:.99, gen:.60 },
@@ -813,8 +832,8 @@ const DOCS = {
 };
 
 const STAGES = {
-  en:["Intake","Classify","Route model","Extract","Validate","Submit"],
-  pt:["Recepção","Classificar","Encaminhar","Extrair","Validar","Submeter"]
+  en:["Intake","Classify","Select model","Extract","Validate","Submit"],
+  pt:["Recepção","Classificar","Escolher modelo","Extrair","Validar","Submeter"]
 };
 
 /* ==========================================================================
@@ -859,170 +878,311 @@ const FILL_LEVELS = [
    ========================================================================== */
 
 const METRICS = [
-  { value:110,   prefix:"~", en:"supplier VAT numbers covered in production", pt:"NIFs de fornecedores cobertos em produção",
-    src:{ en:"Azure Logic Apps / AEI", pt:"Azure Logic Apps / AEI" } },
-  { value:12000, fmt:"thou", prefix:"~", en:"annotations labelled for the detection dataset", pt:"anotações etiquetadas no dataset de detecção",
-    src:{ en:"SkyVision Auditor", pt:"SkyVision Auditor" } },
-  { value:2,     prefix:"<", suffix:" min", en:"per document, down from 30 min", pt:"por documento, contra 30 min antes",
-    src:{ en:"AEI extraction pipeline", pt:"Pipeline de extracção AEI" } },
-  { value:200,   suffix:"+", en:"documents a day through the pipeline", pt:"documentos por dia pela pipeline",
-    src:{ en:"Sustained production load", pt:"Carga de produção sustentada" } }
+  { value:95,    prefix:">", suffix:"%", en:"classification accuracy on supplier documents", pt:"de accuracy na classificação de documentos de fornecedores",
+    src:{ en:"AEI document processing", pt:"Processamento documental AEI" } },
+  { value:97,    prefix:">", suffix:"%", en:"field extraction accuracy", pt:"de accuracy na extracção de campos",
+    src:{ en:"AEI document processing", pt:"Processamento documental AEI" } },
+  { value:200,   suffix:"+", en:"documents a day in production", pt:"documentos por dia em produção",
+    src:{ en:"Sustained production load", pt:"Carga de produção sustentada" } },
+  { value:65,    suffix:"%", en:"less document processing time", pt:"menos tempo de processamento documental",
+    src:{ en:"AEI in production", pt:"AEI em produção" } },
+  { value:40,    suffix:"%", en:"fewer manual errors", pt:"menos erros manuais",
+    src:{ en:"AEI in production", pt:"AEI em produção" } },
+  { value:14800, fmt:"thou", prefix:"~", en:"annotations in the detection dataset", pt:"anotações no dataset de detecção",
+    src:{ en:"SkyVision Auditor", pt:"SkyVision Auditor" } }
 ];
 
+/* Projectos. cat = filtro (work, rnd, personal); st = estado (chave st_* em T).
+   ctx, pipe e bullets são opcionais. Sem nomes de clientes. */
 const PROJECTS = [
   {
-    id:"skyvision", title:"SkyVision Auditor",
-    tag:{ en:"Computer Vision", pt:"Computer Vision" },
-    sub:{ en:"Drone-based warehouse auditing with a custom object detector",
-          pt:"Auditoria de armazém por drone com detector de objectos custom" },
-    ctx:{ en:"A multi-zone fashion retail warehouse of roughly 6,000 SKUs and 50,000 units was counted by hand.",
-          pt:"Um armazém de retalho de moda multi-zona, com cerca de 6.000 SKUs e 50.000 unidades, era contado à mão." },
-    build:{ en:"A drone flies a programmed trajectory and the frames go through a custom YOLO26 detector. Location comes from the filename, not from markers in the scene, so nothing has to be added to the warehouse itself.",
-            pt:"Um drone percorre uma trajectória programada e os frames passam por um detector YOLO26 custom. A localização vem do filename, não de marcadores na cena, por isso nada tem de ser acrescentado ao armazém." },
-    win:{ en:"An end-to-end audit pipeline from drone capture to WMS submission, with all vision processing kept on-premise.",
-          pt:"Uma pipeline de auditoria de ponta a ponta, da captura por drone à submissão no WMS, com todo o processamento de visão on-premise." },
-    pipe:{ en:["Drone capture","Frame ingest","YOLO26 detection","Fill classification","WMS submission"],
-           pt:["Captura por drone","Ingestão de frames","Detecção YOLO26","Classificação de ocupação","Submissão WMS"] },
-    bullets:{
-      en:["Four classes (box, clothing, footwear, empty_space) trained over roughly 12,000 annotations with iterative dataset versioning.",
-          "Six-level fill classification derived from area intersection between detected stock and bin geometry.",
-          "No barcodes, no ArUco markers and no 3D scene reconstruction required.",
-          "Resilient WMS submission through Azure API Management, with local buffering, exponential retry and idempotent processing keyed by filename."],
-      pt:["Quatro classes (box, clothing, footwear, empty_space) treinadas sobre cerca de 12.000 anotações, com versionamento iterativo do dataset.",
-          "Classificação de ocupação em seis níveis, derivada da intersecção de áreas entre stock detectado e geometria da caixa.",
-          "Sem códigos de barras, sem marcadores ArUco e sem reconstrução 3D da cena.",
-          "Submissão WMS resiliente via Azure API Management, com buffer local, retry exponencial e processamento idempotente pela chave do filename."] },
-    stack:["Python","PyTorch","Ultralytics YOLO26","OpenCV","Azure Blob Storage","Azure APIM"]
-  },
-  {
-    id:"aei", title:"AEI - Accounting Engine Interface",
+    id:"aei-ai", cat:"work", st:"prod", title:"AEI-AI",
     tag:{ en:"Document AI", pt:"Document AI" },
-    sub:{ en:"AI extraction and a validation portal for supplier documents across PT and ES",
-          pt:"Extracção por AI e portal de validação para documentos de fornecedores em PT e ES" },
-    ctx:{ en:"Supplier documents arrived in several languages and layouts and were keyed in by hand. A single generic extraction model could not hold accuracy across suppliers whose layouts have nothing in common.",
-          pt:"Os documentos de fornecedores chegavam em várias línguas e layouts e eram introduzidos à mão. Um único modelo genérico de extracção não aguentava a accuracy entre fornecedores cujos layouts nada têm em comum." },
-    build:{ en:"A classifier resolves the supplier from its VAT number and routes each document to the case built for it: custom Azure DI Studio models or Content Understanding + GPT-4.1, with a prebuilt + GPT-4.1 fallback for unknown suppliers. The output lands in an Angular 19 portal where reviewers validate and correct each document before posting.",
-            pt:"Um classificador resolve o fornecedor pelo NIF e encaminha cada documento para o caso construído para ele: modelos custom em Azure DI Studio ou Content Understanding + GPT-4.1, com fallback prebuilt + GPT-4.1 para fornecedores desconhecidos. O resultado chega a um portal Angular 19 onde revisores validam e corrigem cada documento antes do lançamento." },
-    win:{ en:"Above 95% classification and above 97% extraction accuracy across PT and ES, with processing time down from 30 minutes to under 2 per document at more than 200 documents a day.",
-          pt:"Acima de 95% na classificação e acima de 97% na extracção, em PT e ES, com o tempo de processamento a descer de 30 minutos para menos de 2 por documento, a mais de 200 documentos por dia." },
-    pipe:{ en:["Intake","Classification","Supplier routing","AI extraction","Portal validation"],
-           pt:["Recepção","Classificação","Routing por fornecedor","Extracção por AI","Validação no portal"] },
+    sub:{ en:"The extraction engine behind AEI: reads supplier documents and hands them to the accounting engine",
+          pt:"O motor de extracção por trás do AEI: lê documentos de fornecedores e entrega-os ao motor contabilístico" },
+    ctx:{ en:"AEI's document processing first ran on Azure Logic Apps, one workflow per document family. This engine was built to replace them.",
+          pt:"O processamento documental do AEI correu primeiro em Azure Logic Apps, com um workflow por família de documentos. Este motor foi construído para os substituir." },
+    build:{ en:"A .NET engine that collects supplier documents from the mailbox, reads them, builds the accounting payload for each case and submits it to the accounting engine. It reads the PDF text directly where the layout allows it, uses an LLM where it does not, and checks the totals before submitting.",
+            pt:"Um motor em .NET que recolhe os documentos de fornecedores da caixa de correio, lê-os, constrói o payload contabilístico de cada caso e submete-o ao motor contabilístico. Lê o texto do PDF directamente quando o layout o permite, usa um LLM quando não permite, e verifica os totais antes de submeter." },
+    win:{ en:"In production since November 2026 for merchandise documents and since December 2026 for service invoices, when the workflows it replaced were switched off.",
+          pt:"Em produção desde Novembro de 2026 para documentos de mercadoria e desde Dezembro de 2026 para facturas de serviços, altura em que os workflows que substituiu foram desligados." },
+    pipe:{ en:["Mailbox","Classification","Extraction","Checks","Accounting engine"],
+           pt:["Caixa de correio","Classificação","Extracção","Verificações","Motor contabilístico"] },
     bullets:{
-      en:["~110 supplier VAT numbers routed to supplier-specific cases, with new suppliers added as a case instead of a redesign.",
-          "Angular 19 SPA replacing a legacy ASP.NET MVC portal, calling Azure API Management directly with OAuth2 Authorization Code + PKCE and gateway JWT validation.",
-          "Review screens for invoices, travel expenses with receipt preview, delivery notes and OCR documents, with inline editing and related-document tracking.",
-          "Automatic error handling, incident tracking, multi-tier archiving and per-invocation LLM cost tracking, with separate TEST and PROD environments."],
-      pt:["~110 NIFs de fornecedores encaminhados para casos específicos, e novos fornecedores entram como um caso novo, sem redesenho.",
-          "SPA Angular 19 a substituir um portal ASP.NET MVC legacy, a chamar o Azure API Management directamente com OAuth2 Authorization Code + PKCE e validação JWT no gateway.",
-          "Ecrãs de revisão para facturas, despesas de viagem com pré-visualização de recibos, guias de remessa e documentos OCR, com edição inline e rastreio de documentos relacionados.",
-          "Tratamento automático de erros, registo de incidências, arquivo multi-nível e tracking de custo LLM por invocação, com ambientes TEST e PROD separados."] },
-    stack:["Azure Logic Apps","Azure DI Studio","Content Understanding","GPT-4.1","Angular 19","Azure APIM","Azure DevOps"]
+      en:["26 document cases: 24 supplier families for service invoices, plus delivery notes and product invoices.",
+          "Around 2,900 automated tests, and regression sets built from real documents.",
+          "Runs unattended on a schedule. Documents that fail are set aside as incidents for review."],
+      pt:["26 casos documentais: 24 famílias de fornecedores de facturas de serviços, mais guias de remessa e facturas de produto.",
+          "Cerca de 2.900 testes automáticos e conjuntos de regressão feitos a partir de documentos reais.",
+          "Corre sozinho, por agendamento. Os documentos que falham ficam à parte como incidências para revisão."] },
+    stack:["C#",".NET","LLM","PDF parsing","Azure Blob Storage","Azure API Management"]
   },
   {
-    id:"layoutlm", title:"Self-Hosted Extraction Stack",
-    tag:{ en:"Deep Learning", pt:"Deep Learning" },
-    sub:{ en:"LayoutLMv3 fine-tuned as a local alternative to cloud document AI (proof of concept)",
-          pt:"LayoutLMv3 fine-tuned como alternativa local ao document AI cloud (prova de conceito)" },
-    ctx:{ en:"Cloud document AI is fast to start with but the training loop, the cost curve and the data path all sit outside your control.",
-          pt:"O document AI cloud é rápido a arrancar, mas o ciclo de treino, a curva de custo e o caminho dos dados ficam todos fora do teu controlo." },
-    build:{ en:"A local stack with PaddleOCR as a decoupled OCR backbone and LayoutLMv3 fine-tuned on supplier-specific datasets, containerised for reproducible deployment.",
-            pt:"Uma stack local com PaddleOCR como backbone OCR desacoplado e LayoutLMv3 fine-tuned em datasets específicos por fornecedor, containerizada para deployment reprodutível." },
-    win:{ en:"Validated as a proof of concept: full control of infrastructure and training loop, with the same two-stage architecture as the cloud pipeline.",
-          pt:"Validado como prova de conceito: controlo total da infraestrutura e do ciclo de treino, com a mesma arquitectura de duas fases da pipeline cloud." },
-    pipe:{ en:["PaddleOCR","Layout tokens","Classification","Category extractor","FastAPI"],
-           pt:["PaddleOCR","Tokens de layout","Classificação","Extractor por categoria","FastAPI"] },
+    id:"aei-ui", cat:"work", st:"prod", title:"AEI-UI",
+    tag:{ en:"Web portal", pt:"Portal web" },
+    sub:{ en:"The AEI validation portal, where people review, correct and submit what was extracted",
+          pt:"O portal de validação do AEI, onde as pessoas revêem, corrigem e submetem o que foi extraído" },
+    ctx:{ en:"Every extracted document is checked by a person before it is posted. The portal that did this was a legacy server-rendered application.",
+          pt:"Cada documento extraído é verificado por uma pessoa antes de ser lançado. O portal que fazia isto era uma aplicação legacy renderizada no servidor." },
+    build:{ en:"A single-page Angular application for service invoices, product invoices, delivery notes, travel expenses and periodic documents, with the document image available alongside the extracted data. Interface in Portuguese, Spanish, French and English.",
+            pt:"Uma aplicação single-page em Angular para facturas de serviços, facturas de produto, guias de remessa, despesas de viagem e documentos periódicos, com a imagem do documento disponível ao lado dos dados extraídos. Interface em português, espanhol, francês e inglês." },
+    win:{ en:"Live for the client since August 2026 in place of the legacy portal, with CI/CD on Azure DevOps and separate development and production environments.",
+          pt:"Em produção para o cliente desde Agosto de 2026, no lugar do portal legacy, com CI/CD em Azure DevOps e ambientes de desenvolvimento e produção separados." },
+    pipe:{ en:["Extracted document","Review","Correction","Submission"],
+           pt:["Documento extraído","Revisão","Correcção","Submissão"] },
     bullets:{
-      en:["LayoutLMv3 fine-tuned on supplier-specific datasets for invoice extraction in PT and ES.",
-          "Two stages: classification first, then a category-specific extractor for the fields that category actually has.",
-          "PaddleOCR kept decoupled so the OCR backbone can be swapped without touching the model.",
-          "Docker for reproducible deployment across machines."],
-      pt:["LayoutLMv3 fine-tuned em datasets específicos por fornecedor para extracção de facturas em PT e ES.",
-          "Duas fases: classificação primeiro, depois um extractor específico da categoria para os campos que essa categoria tem.",
-          "PaddleOCR mantido desacoplado para que o backbone OCR possa ser trocado sem tocar no modelo.",
-          "Docker para deployment reprodutível entre máquinas."] },
-    stack:["LayoutLMv3","PaddleOCR","PyTorch","FastAPI","Docker","ONNX"]
+      en:["Migrated from a legacy ASP.NET MVC portal to an Angular SPA.",
+          "Validation screens with inline editing and links between related documents.",
+          "Every change is validated in a development environment before it reaches production."],
+      pt:["Migração de um portal legacy em ASP.NET MVC para uma SPA em Angular.",
+          "Ecrãs de validação com edição inline e ligação entre documentos relacionados.",
+          "Cada alteração é validada num ambiente de desenvolvimento antes de chegar a produção."] },
+    stack:["Angular","TypeScript","Azure API Management","Azure Static Web Apps","Azure DevOps"]
+  },
+  {
+    id:"skyvision", cat:"work", st:"pilot", title:"SkyVision Auditor",
+    tag:{ en:"Computer Vision", pt:"Computer Vision" },
+    sub:{ en:"Drone-based warehouse auditing with a custom object detection model",
+          pt:"Auditoria de armazém por drone com um modelo custom de detecção de objectos" },
+    ctx:{ en:"A fashion retail warehouse was audited by hand, shelf by shelf.",
+          pt:"Um armazém de retalho de moda era auditado à mão, estante a estante." },
+    build:{ en:"Shelf images go through a custom object detection model. From the detections, the system works out how full each bin is and sends the result to the client's warehouse management system. Image processing stays on-premise.",
+            pt:"As imagens das estantes passam por um modelo custom de detecção de objectos. A partir das detecções, o sistema calcula a ocupação de cada posição e envia o resultado para o sistema de gestão de armazém do cliente. O processamento de imagem fica on-premise." },
+    win:{ en:"Validated on real client imagery and tested end to end, from image to warehouse management system.",
+          pt:"Validado com imagens reais do cliente e testado de ponta a ponta, da imagem ao sistema de gestão de armazém." },
+    pipe:{ en:["Image capture","Detection","Fill classification","WMS submission"],
+           pt:["Captura de imagem","Detecção","Classificação de ocupação","Submissão ao WMS"] },
+    bullets:{
+      en:["Four classes (box, clothing, footwear, empty space) over a dataset of about 14,800 annotations, with versioned datasets and models.",
+          "Six fill levels per bin, from full to empty.",
+          "Close to 1,000 automated tests around the pipeline."],
+      pt:["Quatro classes (caixa, roupa, calçado, espaço vazio) sobre um dataset de cerca de 14.800 anotações, com datasets e modelos versionados.",
+          "Seis níveis de ocupação por posição, de cheia a vazia.",
+          "Perto de 1.000 testes automáticos à volta da pipeline."] },
+    stack:["Python","PyTorch","Ultralytics","OpenCV","Azure Blob Storage","Azure API Management"]
+  },
+  {
+    id:"ocr-services", cat:"work", st:"replaced", title:"OCR-AEI Services",
+    tag:{ en:"Document AI", pt:"Document AI" },
+    sub:{ en:"Service-invoice pipeline for utilities, telecoms, insurance, rents and more, in PT and ES",
+          pt:"Pipeline de facturas de serviços: utilities, telecomunicações, seguros, rendas e outros, em PT e ES" },
+    ctx:{ en:"Service invoices came from many suppliers, each with its own layout, in Portuguese and Spanish, and were keyed in by hand.",
+          pt:"As facturas de serviços chegavam de muitos fornecedores, cada um com o seu layout, em português e espanhol, e eram introduzidas à mão." },
+    build:{ en:"A cloud workflow that picks invoices up from email, recognises the supplier, extracts the fields with custom document models combined with LLMs and submits the result to the accounting engine.",
+            pt:"Um workflow cloud que recolhe as facturas do email, reconhece o fornecedor, extrai os campos com modelos documentais custom combinados com LLMs e submete o resultado ao motor contabilístico." },
+    win:{ en:"Ran in production until December 2026, when AEI-AI took over. Across AEI: more than 200 documents a day, classification accuracy above 95% and extraction above 97%.",
+          pt:"Correu em produção até Dezembro de 2026, quando o AEI-AI assumiu. No conjunto do AEI: mais de 200 documentos por dia, accuracy de classificação acima de 95% e de extracção acima de 97%." },
+    pipe:{ en:["Email","Classification","Extraction","Validation","Accounting engine"],
+           pt:["Email","Classificação","Extracção","Validação","Motor contabilístico"] },
+    bullets:{
+      en:["More than 20 supplier families, each with its own extraction case, plus a general case for everyone else.",
+          "40% fewer manual errors and 65% less processing time.",
+          "Separate test and production environments, with incidents tracked per document."],
+      pt:["Mais de 20 famílias de fornecedores, cada uma com o seu caso de extracção, e um caso geral para os restantes.",
+          "Menos 40% de erros manuais e menos 65% de tempo de processamento.",
+          "Ambientes de teste e produção separados, com incidências registadas por documento."] },
+    stack:["Azure Logic Apps","Azure AI Foundry","Azure OpenAI","Azure AI Content Understanding","Azure API Management"]
+  },
+  {
+    id:"ocr-merch", cat:"work", st:"replaced", title:"OCR-AEI Merchandise",
+    tag:{ en:"Document AI", pt:"Document AI" },
+    sub:{ en:"Delivery notes and product invoices for fashion retail, in PT and ES",
+          pt:"Guias de remessa e facturas de produto para retalho de moda, em PT e ES" },
+    build:{ en:"A cloud workflow that reads delivery notes and product invoices from email, extracts headers and line items with custom document models and submits them to the accounting engine.",
+            pt:"Um workflow cloud que lê guias de remessa e facturas de produto a partir do email, extrai cabeçalhos e linhas com modelos documentais custom e submete-os ao motor contabilístico." },
+    win:{ en:"Ran in production every weekday morning until November 2026, when AEI-AI took over.",
+          pt:"Correu em produção todas as manhãs de dias úteis até Novembro de 2026, quando o AEI-AI assumiu." },
+    pipe:{ en:["Email","Document class","Extraction","Accounting engine"],
+           pt:["Email","Classe do documento","Extracção","Motor contabilístico"] },
+    bullets:{
+      en:["Two document classes, each with its own custom model.",
+          "Documents that fail are set aside with an incident notice."],
+      pt:["Duas classes de documentos, cada uma com o seu modelo custom.",
+          "Os documentos que falham ficam à parte com um aviso de incidência."] },
+    stack:["Azure Logic Apps","Azure AI Foundry","Azure Blob Storage","Azure API Management"]
+  },
+  {
+    id:"ocr-demos", cat:"work", st:"demo", title:"OCR-AEI Client Demos",
+    tag:{ en:"Document AI", pt:"Document AI" },
+    sub:{ en:"Two demos for prospective clients, built on the same pipeline",
+          pt:"Duas demos para potenciais clientes, sobre a mesma pipeline" },
+    build:{ en:"Two adaptations of the pipeline for prospective clients. One adds a dedicated document classifier and compares three extraction approaches side by side; the other covers four document types with LLM-based extraction.",
+            pt:"Duas adaptações da pipeline para potenciais clientes. Uma acrescenta um classificador documental dedicado e compara três abordagens de extracção lado a lado; a outra cobre quatro tipos de documento com extracção por LLM." },
+    win:{ en:"Both were built and shown end to end. Neither client went ahead, so they stay as documented demos.",
+          pt:"As duas foram construídas e demonstradas de ponta a ponta. Nenhum dos clientes avançou, por isso ficam como demos documentadas." },
+    bullets:{
+      en:["A custom classifier decides the document category before extraction.",
+          "LLM cost recorded per document."],
+      pt:["Um classificador custom decide a categoria do documento antes da extracção.",
+          "Custo de LLM registado por documento."] },
+    stack:["Azure Logic Apps","Azure AI Foundry","Azure OpenAI","Azure AI Content Understanding"]
+  },
+  {
+    id:"ml-extraction", cat:"rnd", st:"poc", title:"ml-extraction-system",
+    tag:{ en:"Deep Learning", pt:"Deep Learning" },
+    sub:{ en:"LayoutLMv3 and PaddleOCR as a local alternative to cloud document AI",
+          pt:"LayoutLMv3 e PaddleOCR como alternativa local ao document AI cloud" },
+    build:{ en:"A personal experiment tried at work: invoice fields extracted with PaddleOCR and a fine-tuned LayoutLMv3 model, served through a small API. The training data came from datasets already labelled for the cloud models.",
+            pt:"Uma experiência pessoal testada no trabalho: campos de facturas extraídos com PaddleOCR e um modelo LayoutLMv3 fine-tuned, servidos por uma API pequena. Os dados de treino vieram de datasets já etiquetados para os modelos cloud." },
+    win:{ en:"One extractor trained and served, on 269 rent documents. Exploratory and paused since March 2026; it never replaced the cloud pipeline.",
+          pt:"Um extractor treinado e servido, sobre 269 documentos de rendas. Exploratório e parado desde Março de 2026; nunca substituiu a pipeline cloud." },
+    pipe:{ en:["PDF","OCR","Layout tokens","Field extraction","API"],
+           pt:["PDF","OCR","Tokens de layout","Extracção de campos","API"] },
+    bullets:{
+      en:["Dataset conversion from the cloud labelling format to a token-classification format.",
+          "Inference API with one endpoint: a PDF goes in, the fields come out."],
+      pt:["Conversão de datasets do formato de etiquetagem cloud para um formato de classificação de tokens.",
+          "API de inferência com um endpoint: entra um PDF, saem os campos."] },
+    stack:["LayoutLMv3","PaddleOCR","PyTorch","Hugging Face","FastAPI"]
+  },
+  {
+    id:"stock-finder", cat:"rnd", st:"proto", title:"Stock-Finder",
+    tag:{ en:"LLM", pt:"LLM" },
+    sub:{ en:"Ask the warehouse where a product is, in plain language",
+          pt:"Perguntar ao armazém onde está um produto, em linguagem natural" },
+    build:{ en:"A mobile app and an API that turn questions such as 'where is product 12345?' into database queries and answer with location and stock. It runs on a local LLM, with a cloud model as a second option.",
+            pt:"Uma app móvel e uma API que transformam perguntas como 'onde está o produto 12345?' em queries à base de dados e respondem com a localização e o stock. Corre sobre um LLM local, com um modelo cloud como segunda opção." },
+    win:{ en:"A working prototype: first built on Spring Boot, then rewritten on FastAPI.",
+          pt:"Um protótipo funcional: primeiro em Spring Boot, depois reescrito em FastAPI." },
+    pipe:{ en:["Question","Natural language to SQL","Database","Answer"],
+           pt:["Pergunta","Linguagem natural para SQL","Base de dados","Resposta"] },
+    bullets:{
+      en:["Natural language to SQL, with input sanitisation.",
+          "Flutter app with chat, QR scanning and voice in Portuguese, Spanish and English."],
+      pt:["Linguagem natural para SQL, com sanitização do input.",
+          "App Flutter com chat, leitura de QR e voz em português, espanhol e inglês."] },
+    stack:["Flutter","Dart","Python","FastAPI","SQL Server","Ollama"]
+  },
+  {
+    id:"cosmito", cat:"personal", st:"personal", title:"Cosmito",
+    tag:{ en:"LLM agent", pt:"Agente LLM" },
+    sub:{ en:"A personal WhatsApp agent with memory and RAG over chat history",
+          pt:"Um agente pessoal de WhatsApp com memória e RAG sobre o histórico de conversas" },
+    build:{ en:"An agent that replies on WhatsApp on my behalf and always presents itself as an assistant. It keeps a memory per contact and group, and uses retrieval-augmented generation over chat history to ground its replies. It runs on a cloud LLM or on local models.",
+            pt:"Um agente que responde no WhatsApp em meu nome e que se apresenta sempre como assistente. Guarda memória por contacto e por grupo e usa retrieval-augmented generation sobre o histórico de conversas para fundamentar as respostas. Corre sobre um LLM cloud ou sobre modelos locais." },
+    win:{ en:"Version 1.5, with a monitoring dashboard and an automated test suite.",
+          pt:"Versão 1.5, com um dashboard de monitorização e uma suite de testes automáticos." },
+    pipe:{ en:["Message","Retrieval","Memory","LLM","Reply"],
+           pt:["Mensagem","Retrieval","Memória","LLM","Resposta"] },
+    bullets:{
+      en:["Retrieval is scoped per chat: a reply to one person never draws on another conversation.",
+          "Model chain with fallback: it skips models that are down, with a circuit breaker per model.",
+          "Image description, web search, scheduled messages and conversation import."],
+      pt:["O retrieval é limitado ao chat: uma resposta a uma pessoa nunca usa outra conversa.",
+          "Cadeia de modelos com fallback: salta os modelos em baixo, com um circuit breaker por modelo.",
+          "Descrição de imagens, pesquisa na web, mensagens agendadas e importação de conversas."] },
+    stack:["Node.js","RAG","LLM APIs","Ollama","whatsapp-web.js"]
+  },
+  {
+    id:"blueapp", cat:"personal", st:"personal", title:"BlueApp",
+    tag:{ en:"Mobile", pt:"Mobile" },
+    sub:{ en:"An Android app that estimates battery health from real charge sessions",
+          pt:"Uma app Android que estima a saúde da bateria a partir de sessões de carga reais" },
+    build:{ en:"Android gives ordinary apps no reliable battery health figure, so the app estimates it from observed charge and discharge sessions and shows how confident the estimate is. Flutter interface over a native Kotlin layer.",
+            pt:"O Android não dá às apps normais um valor fiável de saúde da bateria, por isso a app estima-o a partir de sessões de carga e descarga observadas e mostra o grau de confiança da estimativa. Interface em Flutter sobre uma camada nativa em Kotlin." },
+    win:{ en:"First version with the native battery probe and a diagnostics screen, tested on real devices from different manufacturers.",
+          pt:"Primeira versão com a sonda nativa da bateria e um ecrã de diagnóstico, testada em dispositivos reais de fabricantes diferentes." },
+    bullets:{
+      en:["The battery's design capacity is resolved through a cascade of sources, because each manufacturer exposes different data.",
+          "Readings are normalised per device: the same value comes in different units across manufacturers."],
+      pt:["A capacidade de design da bateria resolve-se por uma cascata de fontes, porque cada fabricante expõe dados diferentes.",
+          "As leituras são normalizadas por dispositivo: o mesmo valor chega em unidades diferentes consoante o fabricante."] },
+    stack:["Flutter","Dart","Kotlin","Android"]
+  },
+  {
+    id:"draculwallet", cat:"personal", st:"study", title:"DraculWallet",
+    tag:{ en:"Desktop", pt:"Desktop" },
+    sub:{ en:"A small desktop digital wallet, inspired by mobile payment apps",
+          pt:"Uma pequena carteira digital para desktop, inspirada nas apps de pagamentos móveis" },
+    build:{ en:"Registration and login by phone number, balance, deposits and transfers between users, with the interface kept separate from the business logic.",
+            pt:"Registo e login por número de telemóvel, saldo, depósitos e transferências entre utilizadores, com a interface separada da lógica de negócio." },
+    win:{ en:"An early project in plain Python and Tkinter, with no external dependencies.",
+          pt:"Um projecto inicial em Python puro e Tkinter, sem dependências externas." },
+    stack:["Python","Tkinter"]
   }
 ];
 
+/* Mesmos grupos e itens do CV */
 const STACKS = [
-  { name:{ en:"AI/ML & Document Processing", pt:"AI/ML e Processamento Documental" },
-    items:["Azure DI Studio","Azure AI Foundry","scikit-learn","Custom AI Models","ML Model Training","Document Classification","OCR","IDP","Multi-Model AI","AI Orchestration","Pattern Recognition"] },
-  { name:{ en:"Computer Vision & Deep Learning", pt:"Computer Vision e Deep Learning" },
-    items:["PyTorch","TensorFlow","Ultralytics YOLO","OpenCV","ONNX","LayoutLMv3","Object Detection","Image Classification","Fine-tuning","Custom Training Pipelines"] },
-  { name:{ en:"LLM & GenAI", pt:"LLM e GenAI" },
-    items:["GPT-4.1","Anthropic Claude API","Meta Llama","Hugging Face","Prompt Engineering","LLM Integration","LLM Cost Optimization","Local LLM Deployment","Semantic Analysis","NLP"] },
-  { name:{ en:"Cloud & DevOps", pt:"Cloud e DevOps" },
-    items:["Azure Cloud","Azure Logic Apps","Azure Blob Storage","Azure DevOps","Azure Static Web Apps","CI/CD Pipelines","Cloud Architecture"] },
+  { name:{ en:"Focus areas", pt:"Áreas de foco" },
+    items:["Machine Learning","OCR","Intelligent Document Processing (IDP)","Computer Vision","Object Detection","NLP","MLOps","LLMOps","LLM Cost Optimization"] },
+  { name:{ en:"ML & Computer Vision", pt:"ML e Computer Vision" },
+    items:["PyTorch","Ultralytics","OpenCV","ONNX","scikit-learn","pandas","LayoutLMv3","PaddleOCR","CNNs","Model Fine-tuning"] },
+  { name:{ en:"Azure AI & LLMs", pt:"Azure AI e LLMs" },
+    items:["Azure AI Foundry","Azure OpenAI","Azure AI Content Understanding"] },
+  { name:{ en:"Azure & DevOps", pt:"Azure e DevOps" },
+    items:["Azure Logic Apps","Azure API Management","Azure DevOps","Docker","Data Pipelines"] },
   { name:{ en:"Development", pt:"Desenvolvimento" },
-    items:["Python","Angular 19","TypeScript","NumPy","Pandas","Microservices","API Integration","JSON","Real-time Systems"] },
-  { name:{ en:"Tools & Platforms", pt:"Ferramentas e Plataformas" },
-    items:["Microsoft Graph API","Azure OpenAI Service","Azure Machine Learning","Git","Redis"] }
+    items:["Python","TypeScript","Angular",".NET Core"] }
 ];
 
 const ROLES = [
   { org:"COSMOS-OMNI",
     date:{ en:"Mar 2025 - now", pt:"Mar 2025 - agora" },
-    title:{ en:"AI/ML Developer", pt:"AI/ML Developer" },
-    place:{ en:"Porto Metropolitan Area / Hybrid", pt:"Área Metropolitana do Porto / Híbrido" },
+    title:{ en:"AI/ML Engineer", pt:"AI/ML Engineer" },
+    place:{ en:"Porto / Hybrid", pt:"Porto / Híbrido" },
     phases:[
-      { t:{ en:"Permanent, Aug 2026 - now", pt:"Efectivo, Ago 2026 - agora" },
-        d:{ en:"Ownership of the AEI document processing ecosystem, the Angular 19 enterprise portal and the drone computer vision pipeline for fashion retail.",
-            pt:"Responsabilidade pelo ecossistema de processamento documental AEI, pelo portal enterprise em Angular 19 e pela pipeline de computer vision por drone para retalho de moda." } },
-      { t:{ en:"Junior Developer, Aug 2025 - Jul 2026", pt:"Junior Developer, Ago 2025 - Jul 2026" },
-        d:{ en:"Support for ~110 supplier VAT numbers in Azure Logic Apps. 40% fewer manual errors, 65% less processing time. Frontend migration from legacy ASP.NET MVC to an Angular 19 SPA with OAuth2 and PKCE through Azure API Management.",
-            pt:"Suporte a ~110 NIFs de fornecedores em Azure Logic Apps. Menos 40% de erros manuais e menos 65% de tempo de processamento. Migração de frontend de ASP.NET MVC legacy para SPA Angular 19 com OAuth2 e PKCE através de Azure API Management." } },
-      { t:{ en:"Intern Developer, Mar 2025 - Jul 2025", pt:"Estágio, Mar 2025 - Jul 2025" },
-        d:{ en:"API integration and deployment pipelines, Azure Logic Apps and Blob Storage workflows, first document AI model training and optimisation.",
-            pt:"Integração de APIs e pipelines de deployment, workflows de Azure Logic Apps e Blob Storage, primeiro treino e optimização de modelos de document AI." } }
+      { t:{ en:"AI/ML Engineer, Aug 2026 - now", pt:"AI/ML Engineer, Ago 2026 - agora" },
+        d:{ en:"Own the AI document processing behind AEI (Accounting Engine Interface), its Angular validation portal and a computer vision pipeline for warehouse auditing. Moved AEI's document processing from cloud workflows to a dedicated extraction engine, in production since late 2026.",
+            pt:"Responsável pelo processamento documental por AI do AEI (Accounting Engine Interface), pelo seu portal de validação em Angular e por uma pipeline de computer vision para auditoria de armazém. Passei o processamento documental do AEI de workflows cloud para um motor de extracção dedicado, em produção desde o final de 2026." } },
+      { t:{ en:"AI/ML Junior Developer, Aug 2025 - Jul 2026", pt:"AI/ML Junior Developer, Ago 2025 - Jul 2026" },
+        d:{ en:"Built and ran AI document processing in production on Azure for enterprise clients in Portugal and Spain, with 40% fewer manual errors and 65% less processing time. Trained and maintained custom document classification and extraction models, combined with LLMs. Trained custom object detection models for drone-based warehouse auditing, validated on real client imagery. Migrated a legacy enterprise portal to an Angular SPA, with CI/CD on Azure DevOps.",
+            pt:"Construí e operei processamento documental por AI em produção, em Azure, para clientes enterprise em Portugal e Espanha, com menos 40% de erros manuais e menos 65% de tempo de processamento. Treinei e mantive modelos custom de classificação e extracção documental, combinados com LLMs. Treinei modelos custom de detecção de objectos para auditoria de armazém por drone, validados com imagens reais do cliente. Migrei um portal enterprise legacy para uma SPA em Angular, com CI/CD em Azure DevOps." } },
+      { t:{ en:"AI/ML Intern Developer, Mar 2025 - Jul 2025", pt:"Estágio (AI/ML Intern Developer), Mar 2025 - Jul 2025" },
+        d:{ en:"Worked on Azure Logic Apps workflows, document model training and API integration.",
+            pt:"Trabalhei em workflows de Azure Logic Apps, treino de modelos documentais e integração de APIs." } }
     ] },
   { org:"Andreia Ferreira Serviços & Consultoria",
     date:{ en:"Jul 2026 - now", pt:"Jul 2026 - agora" },
-    title:{ en:"Process Automation & IT Support", pt:"Automação de Processos e Suporte IT" },
-    place:{ en:"Vila Nova de Famalicão / Freelance", pt:"Vila Nova de Famalicão / Freelance" },
+    title:{ en:"Process Automation & IT Support (Freelance)", pt:"Automação de Processos e Suporte IT (Freelance)" },
+    place:{ en:"Vila Nova de Famalicão / Hybrid", pt:"Vila Nova de Famalicão / Híbrido" },
     phases:[
       { t:{ en:"Scope", pt:"Âmbito" },
-        d:{ en:"Independent provider for an administrative and solicitadoria practice. Standardised the workflow for translating and normalising foreign tax documentation, cutting turnaround on cross-border cases.",
-            pt:"Prestador independente para um gabinete administrativo e de solicitadoria. Normalizei o fluxo de tradução e normalização de documentação fiscal estrangeira, reduzindo o tempo de resposta em processos transfronteiriços." } }
+        d:{ en:"Standardised the workflow for translating and normalising foreign tax documentation at an administrative and legal services practice, reducing turnaround time on cross-border cases.",
+            pt:"Padronizei o fluxo de tradução e normalização de documentação fiscal estrangeira num gabinete de serviços administrativos e jurídicos, reduzindo o tempo de resposta em processos transfronteiriços." } }
     ] }
 ];
 
 const ROLES_OLD = [
   { org:"Worten Portugal", date:{ en:"Feb 2025 - Aug 2025", pt:"Fev 2025 - Ago 2025" },
-    title:{ en:"Technical Sales in IT", pt:"Consultor Técnico de IT" },
+    title:{ en:"Technical Sales Representative in IT", pt:"Consultor Técnico de Vendas de IT" },
     place:{ en:"Porto / Part-time", pt:"Porto / Part-time" },
-    d:{ en:"Technical consultation and product recommendation at Portugal's largest tech retailer. Stock and display management, additional services and loyalty programmes.",
-        pt:"Consultoria técnica e recomendação de produto no maior retalhista de tecnologia em Portugal. Gestão de stock e exposição, serviços adicionais e programas de fidelização." } },
+    d:{ en:"Technical consultation and product recommendations across computers, mobile and home entertainment, including add-on services, plus stock and display management.",
+        pt:"Consultoria técnica e recomendação de produto em computadores, mobile e entretenimento doméstico, incluindo serviços adicionais, mais gestão de stock e de exposição." } },
   { org:"Ibersol Group", date:{ en:"Aug 2024 - Feb 2025", pt:"Ago 2024 - Fev 2025" },
-    title:{ en:"Customer Service", pt:"Atendimento ao Cliente" },
+    title:{ en:"Customer Service in Hospitality", pt:"Atendimento ao Cliente em Restauração" },
     place:{ en:"Vila Nova de Gaia / Part-time", pt:"Vila Nova de Gaia / Part-time" },
-    d:{ en:"Service delivery and customer loyalty in a fast-paced restaurant operation.",
-        pt:"Prestação de serviço e fidelização de clientes numa operação de restauração de ritmo elevado." } },
+    d:{ en:"Customer service in a fast-paced restaurant environment, from order handling to service delivery.",
+        pt:"Atendimento ao cliente num ambiente de restauração de ritmo elevado, do pedido à entrega do serviço." } },
   { org:"Famous Determination", date:{ en:"Jul 2023 - Oct 2023", pt:"Jul 2023 - Out 2023" },
-    title:{ en:"Electrical Collaborator", pt:"Colaborador de Electricidade" },
+    title:{ en:"Electrician Assistant", pt:"Ajudante de Electricista" },
     place:{ en:"Portugal, nationwide", pt:"Portugal, âmbito nacional" },
-    d:{ en:"Residential and commercial electrical installation: lighting, outlets and distribution panels, to RTIEBT compliance.",
-        pt:"Instalações eléctricas residenciais e comerciais: iluminação, tomadas e quadros de distribuição, em conformidade com as RTIEBT." } },
+    d:{ en:"Assisted senior electricians on residential and commercial installations, maintenance and repairs, in line with RTIEBT safety regulations.",
+        pt:"Apoio a electricistas seniores em instalações residenciais e comerciais, manutenção e reparações, de acordo com as regras de segurança das RTIEBT." } },
   { org:"PC & Companhia", date:{ en:"Mar 2023 - Jul 2023", pt:"Mar 2023 - Jul 2023" },
     title:{ en:"IT Technician", pt:"Técnico de Informática" },
     place:{ en:"Porto / Internship", pt:"Porto / Estágio" },
-    d:{ en:"OS installation on Windows, macOS and Linux. Hardware troubleshooting, fault diagnosis and data backup and recovery.",
-        pt:"Instalação de sistemas operativos Windows, macOS e Linux. Diagnóstico de hardware, resolução de avarias e backup e recuperação de dados." } }
+    d:{ en:"Computer repair: OS installation and configuration (Windows, macOS, Linux), hardware diagnosis and component replacement, data backup and recovery.",
+        pt:"Reparação de computadores: instalação e configuração de sistemas operativos (Windows, macOS, Linux), diagnóstico de hardware e substituição de componentes, backup e recuperação de dados." } }
 ];
 
 const EDU = [
-  { date:{ en:"Oct 2026 - Jul 2029", pt:"Out 2026 - Jul 2029" }, school:"ISTEC Porto",
-    deg:{ en:"Bachelor's Degree, Computer Engineering (EQF 6)", pt:"Licenciatura em Engenharia Informática (QEQ 6)" },
+  { date:{ en:"Oct 2026 - Jul 2029", pt:"Out 2026 - Jul 2029" },
+    school:{ en:"ISTEC Porto / evening programme", pt:"ISTEC Porto / regime pós-laboral" },
+    deg:{ en:"Bachelor's in Computer Engineering (EQF 6)", pt:"Licenciatura em Engenharia Informática (QEQ 6)" },
     badge:{ en:"In progress", pt:"Em curso" }, live:true },
-  { date:{ en:"Oct 2023 - Jul 2026", pt:"Out 2023 - Jul 2026" }, school:"ISTEC Porto",
-    deg:{ en:"Associate's Degree, Networks and Computer Systems (EQF 5)", pt:"CTeSP em Redes e Sistemas Informáticos (QEQ 5)" },
+  { date:{ en:"Oct 2023 - Jul 2026", pt:"Out 2023 - Jul 2026" },
+    school:{ en:"ISTEC Porto / short-cycle higher education / curricular internship graded 20 out of 20",
+             pt:"ISTEC Porto / ensino superior de ciclo curto / estágio curricular com 20 valores" },
+    deg:{ en:"CTeSP in Networks and Computer Systems (EQF 5)", pt:"CTeSP em Redes e Sistemas Informáticos (QEQ 5)" },
     badge:{ en:"16 / 20", pt:"16 / 20" } },
   { date:{ en:"Feb 2024 - Jul 2024", pt:"Fev 2024 - Jul 2024" }, school:"IEFP",
-    deg:{ en:"Digital Commerce, Business Strategy (EQF 4)", pt:"Comércio Digital, Business Strategy (QEQ 4)" } },
+    deg:{ en:"Certificate of Qualifications, Digital Commerce \"Business Strategy\" (EQF 4)", pt:"Certificado de Qualificações, Comércio Digital \"Business Strategy\" (QEQ 4)" } },
   { date:{ en:"Sep 2020 - Jul 2023", pt:"Set 2020 - Jul 2023" }, school:"IPTA",
-    deg:{ en:"IT Equipment Management (EQF 4)", pt:"Gestão de Equipamentos Informáticos (QEQ 4)" },
+    deg:{ en:"Professional course in IT Equipment Management (EQF 4)", pt:"Curso Profissional de Gestão de Equipamentos Informáticos (QEQ 4)" },
     badge:{ en:"16 / 20", pt:"16 / 20" } },
-  { date:{ en:"Sep 2014 - Jun 2020", pt:"Set 2014 - Jun 2020" }, school:"Conservatório Regional de Ferreirim",
-    deg:{ en:"Euphonium Performance, 5th Grade", pt:"Eufónio, 5.º Grau" } }
+  { date:{ en:"Sep 2014 - Jun 2020", pt:"Set 2014 - Jun 2020" }, school:"Conservatório Regional de Música de Ferreirim",
+    deg:{ en:"Euphonium, conservatory Grade 5", pt:"Eufónio, 5.º Grau" } }
 ];
 
 /* Palavras do rotator do hero e itens do marquee */
@@ -1037,20 +1197,26 @@ const MQ = {
 
 const T = {
   en:{
-    m1:"AI/ML Developer", m2:"Porto, Portugal", m3:"Azure Cloud",
+    m1:"AI/ML Engineer", m2:"Porto, Portugal", m3:"Azure Cloud",
     hero_pre:"I build ", hero_post:" for enterprise clients across Iberia.",
     cue:"Scroll",
+    banner_alt:"Illustration: a neural network, document extraction, a drone auditing a warehouse and cloud infrastructure",
     eb_numbers:"In production", h_numbers:"What it adds up to",
     eb_extraction:"Live demo", h_extraction:"Extraction, running",
-    l_extraction:"This is a working simulation of the routing architecture I build. Pick a document type, choose a model and run it. The custom model is routed by tax identifier, the generic one is not.",
+    l_extraction:"A working simulation of what the document pipeline does. Pick a document type, choose a model and run it: a model trained for the supplier reads every field, a generic one misses some.",
     c_doc:"Document type / model / run", c_thr:"Scan / confidence threshold / classes", c_conf:"Threshold",
     p_input:"Input", p_output:"Extraction", p_frame:"Frame", p_report:"Audit report",
     run:"Run extraction", rerun:"Run again", scan:"Scan shelf", rescan:"Scan again",
     x_idle:"idle", x_run:"running", x_done:"complete",
+    x_generic:"supplier not recognised / generic extraction",
     fields:"fields", avgconf:"avg confidence", model:"model", missed:"below threshold",
-    eb_work:"Selected work", h_work:"Three systems, two in production",
-    l_work:"Two run in production on real client data, the third is a self-hosted proof of concept. Open a case for the context, what I built and what changed.",
-    ctx:"Context", build:"What I built", win:"Result",
+    eb_work:"Projects", h_work:"What I've built",
+    l_work:"Client work at COSMOS-OMNI first, then research and personal projects. Each one says where it stands. Open a row for what it does and what came of it.",
+    c_work:"Filter",
+    f_all:"All", f_work:"Client work", f_rnd:"R&D", f_personal:"Personal",
+    st_prod:"In production", st_replaced:"Replaced", st_pilot:"Pilot", st_demo:"Client demo",
+    st_poc:"Proof of concept", st_proto:"Prototype", st_personal:"Personal", st_study:"Study project",
+    ctx:"Context", build:"What I built", win:"Where it stands",
     eb_detection:"Live demo", h_detection:"Detection, running",
     l_detection:"A synthetic shelf with the four classes from my warehouse auditing pipeline. Move the confidence threshold and watch detections drop out and the fill classification change with them.",
     det_hover:"Hover a detection for its class and confidence",
@@ -1067,27 +1233,33 @@ const T = {
     cmd_lang:"Switch to Portuguese", cmd_copy:"Copy email address",
     cmd_light:"Switch to light theme", cmd_dark:"Switch to dark theme",
     cmd_none:"Nothing matches that.",
-    s_hero:"Top", s_numbers:"Numbers", s_extraction:"Extraction", s_work:"Work", s_detection:"Detection", s_stack:"Stack", s_path:"Path", s_education:"Education", s_contact:"Contact",
+    s_hero:"Top", s_numbers:"Numbers", s_extraction:"Extraction", s_work:"Projects", s_detection:"Detection", s_stack:"Stack", s_path:"Path", s_education:"Education", s_contact:"Contact",
     fact_langs:"Portuguese native / English B1",
     fact_lic:"Driving licence B",
     fact_av:"Availability on request",
     foot_built:"One HTML file. No framework, no tracking. Demo data is synthetic."
   },
   pt:{
-    m1:"AI/ML Developer", m2:"Porto, Portugal", m3:"Azure Cloud",
+    m1:"AI/ML Engineer", m2:"Porto, Portugal", m3:"Azure Cloud",
     hero_pre:"Construo ", hero_post:" para clientes enterprise na Península Ibérica.",
     cue:"Desliza",
+    banner_alt:"Ilustração: uma rede neuronal, extracção de documentos, um drone a auditar um armazém e infra-estrutura cloud",
     eb_numbers:"Em produção", h_numbers:"O que isto soma",
     eb_extraction:"Demo ao vivo", h_extraction:"Extracção, a correr",
-    l_extraction:"Isto é uma simulação funcional da arquitectura de routing que construo. Escolhe um tipo de documento, escolhe um modelo e corre. O modelo custom é encaminhado pelo identificador fiscal, o genérico não.",
+    l_extraction:"Uma simulação funcional do que a pipeline documental faz. Escolhe um tipo de documento, escolhe um modelo e corre: um modelo treinado para o fornecedor lê todos os campos, um genérico falha alguns.",
     c_doc:"Tipo de documento / modelo / correr", c_thr:"Scan / limiar de confiança / classes", c_conf:"Limiar",
     p_input:"Entrada", p_output:"Extracção", p_frame:"Frame", p_report:"Relatório de auditoria",
     run:"Correr extracção", rerun:"Correr outra vez", scan:"Fazer scan", rescan:"Scan outra vez",
     x_idle:"parado", x_run:"a correr", x_done:"concluído",
+    x_generic:"fornecedor não reconhecido / extracção genérica",
     fields:"campos", avgconf:"confiança média", model:"modelo", missed:"abaixo do limiar",
-    eb_work:"Trabalho seleccionado", h_work:"Três sistemas, dois em produção",
-    l_work:"Dois correm em produção sobre dados reais de clientes, o terceiro é uma prova de conceito self-hosted. Abre um caso para o contexto, o que construí e o que mudou.",
-    ctx:"Contexto", build:"O que construí", win:"Resultado",
+    eb_work:"Projectos", h_work:"O que construí",
+    l_work:"Primeiro o trabalho para clientes na COSMOS-OMNI, depois investigação e projectos pessoais. Cada um diz em que ponto está. Abre uma linha para veres o que faz e o que resultou.",
+    c_work:"Filtro",
+    f_all:"Todos", f_work:"Clientes", f_rnd:"I&D", f_personal:"Pessoais",
+    st_prod:"Em produção", st_replaced:"Substituído", st_pilot:"Piloto", st_demo:"Demo para cliente",
+    st_poc:"Prova de conceito", st_proto:"Protótipo", st_personal:"Pessoal", st_study:"Projecto académico",
+    ctx:"Contexto", build:"O que construí", win:"Em que ponto está",
     eb_detection:"Demo ao vivo", h_detection:"Detecção, a correr",
     l_detection:"Uma estante sintética com as quatro classes da minha pipeline de auditoria de armazém. Mexe no limiar de confiança e vê as detecções a cair e a classificação de ocupação a mudar com elas.",
     det_hover:"Passa por cima de uma detecção para veres classe e confiança",
@@ -1104,7 +1276,7 @@ const T = {
     cmd_lang:"Mudar para inglês", cmd_copy:"Copiar endereço de email",
     cmd_light:"Mudar para tema claro", cmd_dark:"Mudar para tema escuro",
     cmd_none:"Nada corresponde a isso.",
-    s_hero:"Topo", s_numbers:"Números", s_extraction:"Extracção", s_work:"Trabalho", s_detection:"Detecção", s_stack:"Stack", s_path:"Percurso", s_education:"Formação", s_contact:"Contacto",
+    s_hero:"Topo", s_numbers:"Números", s_extraction:"Extracção", s_work:"Projectos", s_detection:"Detecção", s_stack:"Stack", s_path:"Percurso", s_education:"Formação", s_contact:"Contacto",
     fact_langs:"Português nativo / Inglês B1",
     fact_lic:"Carta de condução B",
     fact_av:"Disponibilidade sob consulta",
@@ -1162,6 +1334,7 @@ function renderChrome(){
   $$(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   $("#cmdIn").placeholder = t("cmd_ph");
   $("#cue").textContent = t("cue");
+  $("#bannerImg").alt = t("banner_alt");
   $("#footYear").textContent = "Porto, PT / " + new Date().getFullYear();
   $("#foldBtn").textContent = $("#fold").dataset.open === "1" ? t("fold_hide") : t("fold_show");
 
@@ -1200,17 +1373,20 @@ function renderNums(){
   ).join("");
 }
 
+let workCat = "all";
+
 function renderRows(){
-  $("#rows").innerHTML = PROJECTS.map((p, i) => {
-    const n = String(i + 1).padStart(2, "0");
-    const pipe = L(p.pipe).map((s, k) => (k ? '<u>&rsaquo;</u>' : '') + '<span>' + esc(s) + '</span>').join("");
-    const bl = L(p.bullets).map(b => '<li>' + esc(b) + '</li>').join("");
+  $("#rows").innerHTML = PROJECTS.map(p => {
+    const pipe = p.pipe ? L(p.pipe).map((s, k) => (k ? '<u>&rsaquo;</u>' : '') + '<span>' + esc(s) + '</span>').join("") : "";
+    const bl = p.bullets ? L(p.bullets).map(b => '<li>' + esc(b) + '</li>').join("") : "";
     const st = p.stack.map(s => '<b>' + esc(s) + '</b>').join("");
-    return '<article class="row" data-id="' + p.id + '">' +
+    return '<article class="row" data-id="' + p.id + '" data-cat="' + p.cat + '">' +
       '<button class="row__hd" aria-expanded="false">' +
-        '<span class="row__n">' + n + '</span>' +
+        '<span class="row__n"></span>' +
         '<span>' +
-          '<span class="row__tag">' + esc(L(p.tag)) + '</span>' +
+          '<span class="row__tag">' + esc(L(p.tag)) +
+            '<i class="row__st' + (p.st === "prod" ? " row__st--live" : "") + '">' + esc(t("st_" + p.st)) + '</i>' +
+          '</span>' +
           '<span class="row__t">' + esc(p.title) + '</span>' +
           '<span class="row__s">' + esc(L(p.sub)) + '</span>' +
         '</span>' +
@@ -1220,11 +1396,12 @@ function renderRows(){
       '</button>' +
       '<div class="row__more"><div class="row__inner">' +
         '<div class="case">' +
-          '<div class="case__b"><h4>' + t("ctx") + '</h4><p>' + esc(L(p.ctx)) + '</p></div>' +
-          '<div class="case__b"><h4>' + t("build") + '</h4><p>' + esc(L(p.build)) + '</p><div class="pipe">' + pipe + '</div></div>' +
+          (p.ctx ? '<div class="case__b"><h4>' + t("ctx") + '</h4><p>' + esc(L(p.ctx)) + '</p></div>' : '') +
+          '<div class="case__b"><h4>' + t("build") + '</h4><p>' + esc(L(p.build)) + '</p>' +
+            (pipe ? '<div class="pipe">' + pipe + '</div>' : '') + '</div>' +
           '<div class="case__b case__b--win"><h4>' + t("win") + '</h4><p>' + esc(L(p.win)) + '</p></div>' +
         '</div>' +
-        '<div><ul class="blist">' + bl + '</ul><div class="tags">' + st + '</div></div>' +
+        '<div>' + (bl ? '<ul class="blist">' + bl + '</ul>' : '') + '<div class="tags">' + st + '</div></div>' +
       '</div></div>' +
     '</article>';
   }).join("");
@@ -1237,6 +1414,39 @@ function renderRows(){
       more.style.maxHeight = open ? more.scrollHeight + "px" : "0px";
     });
   });
+
+  renderWorkFilter();
+  applyWorkFilter();
+}
+
+/* Filtro dos projectos por categoria, com a contagem em cada botão */
+function renderWorkFilter(){
+  $("#workSeg").innerHTML = ["all","work","rnd","personal"].map(c => {
+    const n = c === "all" ? PROJECTS.length : PROJECTS.filter(p => p.cat === c).length;
+    return '<button type="button" data-cat="' + c + '" aria-pressed="' + (c === workCat) + '">' +
+      esc(t("f_" + c)) + '<i>' + n + '</i></button>';
+  }).join("");
+  $$("#workSeg button").forEach(b => b.addEventListener("click", () => {
+    workCat = b.dataset.cat;
+    renderWorkFilter();
+    applyWorkFilter();
+  }));
+}
+
+/* Esconde as linhas fora do filtro, renumera as visíveis e marca a última */
+function applyWorkFilter(){
+  let n = 0, last = null;
+  $$("#rows .row").forEach(row => {
+    const show = workCat === "all" || row.dataset.cat === workCat;
+    row.hidden = !show;
+    row.classList.remove("is-last");
+    if (show) {
+      n++;
+      $(".row__n", row).textContent = String(n).padStart(2, "0");
+      last = row;
+    }
+  });
+  if (last) last.classList.add("is-last");
 }
 
 function renderStack(){
@@ -1426,9 +1636,8 @@ function runExtraction(){
 
   later(() => {
     $("#route").innerHTML =
-      '<b>' + t("model") + ':</b> ' + esc(useCustom ? d.model : "Generic OCR") + '<br>' +
-      esc(useCustom ? L(d.route) : (lang === "pt" ? "sem registo de fornecedor / sem routing / extracção genérica"
-                                                 : "no supplier registry / no routing / generic extraction"));
+      '<b>' + t("model") + ':</b> ' + esc(useCustom ? L(d.model) : "Generic OCR") + '<br>' +
+      esc(useCustom ? L(d.route) : t("x_generic"));
     $("#route").classList.add("is-on");
   }, reduce ? 0 : 380);
 
@@ -1499,7 +1708,7 @@ function renderSControls(){
 }
 
 function renderRack(){
-  $("#frameName").textContent = "ZONE_G / RACK 04";
+  $("#frameName").textContent = "RACK 04 / A-C";
   $("#rack").innerHTML = RACK.map(level =>
     '<div class="lvl"><span class="lvl__k">' + level.lvl + '</span><div class="bins">' +
       level.bins.map((bin, bi) =>
@@ -1752,6 +1961,7 @@ function cmdRun(n){
   if (it.id) setTimeout(() => {
     const row = $('.row[data-id="' + it.id + '"]');
     if (!row) return;
+    if (row.hidden) { workCat = "all"; renderWorkFilter(); applyWorkFilter(); }
     if (!row.classList.contains("is-open")) $(".row__hd", row).click();
     row.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block:"center" });
   }, reduce ? 0 : 520);
